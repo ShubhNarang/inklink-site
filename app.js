@@ -1,6 +1,8 @@
 let me, profile, names = {}, blocked = [];
 const logs = new Map();    // request id -> chat box, for live messages
 const drafts = new Map();  // request id -> unsent text, kept when the list redraws
+const fileLists = new Map();  // request id -> redraws that request's shared files
+const SHARED = "Shared a file: ";  // chat line that tells the other side to redraw
 const form = $("new");
 
 (async () => {
@@ -30,7 +32,10 @@ const form = $("new");
   $("delete").onclick = removeAccount;
 
   db.channel("live")
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, p => addMessage(p.new))
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, p => {
+      addMessage(p.new);
+      if (p.new.body.startsWith(SHARED)) fileLists.get(p.new.request_id)?.();
+    })
     .on("postgres_changes", { event: "*", schema: "public", table: "requests" }, () => load())
     .subscribe();
   await refresh();
@@ -230,7 +235,11 @@ function files(id, isBlocked) {
     say(error ? error.message : "File shared.", !!error);
     input.value = "";
     draw();
+    if (error) return;
+    const sent = await db.from("messages").insert({ request_id: id, body: SHARED + name }).select().single();
+    if (sent.data) addMessage(sent.data);   // the file is shared even if this line fails
   };
+  fileLists.set(id, draw);
   draw();
   wrap.append(list);
   if (!isBlocked) wrap.append(label);
