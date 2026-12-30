@@ -44,9 +44,10 @@ function show() {
 }
 
 async function refresh() {
+  const board = loadBoard();   // does not depend on the block list
   const { data } = await db.from("blocks").select("blocked");
   blocked = (data || []).map(b => b.blocked);
-  await Promise.all([loadBoard(), load()]);
+  await Promise.all([board, load()]);
   await loadBlocked();   // needs the names the two loads collect
 }
 
@@ -87,11 +88,7 @@ function button(label, action, cls = "btn") {
 async function loadBoard() {
   const { data, error } = await db.rpc("writer_board");
   if (error) return say(error.message, true);
-  const paths = data.map(w => w.sample_path).filter(Boolean), samples = {};
-  if (paths.length) {
-    const signed = await db.storage.from("samples").createSignedUrls(paths, 3600);
-    for (const f of signed.data || []) samples[f.path] = f.signedUrl;
-  }
+  const paths = data.map(w => w.sample_path).filter(Boolean), boxes = new Map();   // sample path -> writer box
   const select = form.elements.writer, chosen = select.value;
   select.length = 1;
   const rows = data.map(w => {
@@ -100,13 +97,7 @@ async function loadBoard() {
     const rating = w.ratings ? `${w.stars} of 5 (${w.ratings})` : "Not rated yet";
     box.append(el("h3", w.name), el("p", `${w.course}, semester ${w.semester}`),
       el("p", [rating, `${w.done} done`, w.diagrams && "diagrams", w.urgent && "urgent"].filter(Boolean).join(" · "), "small soft"));
-    if (samples[w.sample_path]) {
-      const img = el("img", undefined, "sample");
-      img.src = samples[w.sample_path];
-      img.alt = `Handwriting sample from ${w.name}`;
-      img.loading = "lazy";
-      box.prepend(img);
-    }
+    if (w.sample_path) boxes.set(w.sample_path, { box, name: w.name });
     if (w.id !== me.id) {
       const option = el("option", `${w.name} (${rating})`);
       option.value = w.id;
@@ -117,6 +108,20 @@ async function loadBoard() {
   });
   select.value = chosen;
   $("board").replaceChildren(...(rows.length ? rows : [el("p", "No approved writers yet. You can still post a request.", "empty")]));
+  if (paths.length) addSamples(paths, boxes);   // not awaited: the board shows first
+}
+
+async function addSamples(paths, boxes) {
+  const signed = await db.storage.from("samples").createSignedUrls(paths, 3600);
+  for (const f of signed.data || []) {
+    const found = boxes.get(f.path);
+    if (!found || !f.signedUrl) continue;
+    const img = el("img", undefined, "sample");
+    img.src = f.signedUrl;
+    img.alt = `Handwriting sample from ${found.name}`;
+    img.loading = "lazy";
+    found.box.prepend(img);
+  }
 }
 
 function pick(id) {
