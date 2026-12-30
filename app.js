@@ -160,11 +160,15 @@ function card(r, rated) {
 
   if (!mine && r.status === "open" && profile.approved) box.append(button("Accept", () => call("accept_request", { rid: r.id })));
   if (mine && r.status === "open") box.append(button("Cancel request", () => call("finish_request", { rid: r.id, outcome: "cancelled" }), "link"));
+  if (r.writer === me.id && r.status === "open") box.append(button("Decline", () => call("finish_request", { rid: r.id, outcome: "cancelled" }), "link"));
 
   if (r.status === "accepted" || r.status === "done") {
     const isBlocked = blocked.includes(other);
-    box.append(files(r.id), chat(r.id, isBlocked));
+    box.append(files(r.id, isBlocked), chat(r.id, isBlocked));
     if (mine && r.status === "accepted") box.append(button("I got the work", () => call("finish_request", { rid: r.id, outcome: "done" })));
+    if (r.status === "accepted") box.append(button("Cancel this work", () => {
+      if (confirm("Cancel this work? The chat will close.")) call("finish_request", { rid: r.id, outcome: "cancelled" });
+    }, "link danger"));
     if (r.status === "done" && other && !rated) box.append(rating(r.id, other));
     if (mine && r.status === "done" && r.writer && !isBlocked) box.append(button("Ask again", () => pick(r.writer), "link"));
     box.append(button("Report", async () => {
@@ -183,7 +187,7 @@ function card(r, rated) {
   return box;
 }
 
-function files(id) {
+function files(id, isBlocked) {
   const wrap = el("div");
   const list = el("div");
   const label = el("label", "Share a photo or PDF (up to 10 MB)");
@@ -214,7 +218,8 @@ function files(id) {
     draw();
   };
   draw();
-  wrap.append(list, label);
+  wrap.append(list);
+  if (!isBlocked) wrap.append(label);
   return wrap;
 }
 
