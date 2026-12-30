@@ -20,6 +20,7 @@ const form = $("new");
 
   if (profile.is_customer) {
     form.hidden = false;
+    $("work").classList.remove("solo");
     form.onsubmit = post;
     form.oninput = price;
     const soon = new Date(Date.now() + 48 * 36e5);
@@ -45,7 +46,8 @@ function show() {
 async function refresh() {
   const { data } = await db.from("blocks").select("blocked");
   blocked = (data || []).map(b => b.blocked);
-  await Promise.all([loadBoard(), load(), loadBlocked()]);
+  await Promise.all([loadBoard(), load()]);
+  await loadBlocked();   // needs the names the two loads collect
 }
 
 function price() {
@@ -85,6 +87,11 @@ function button(label, action, cls = "btn") {
 async function loadBoard() {
   const { data, error } = await db.rpc("writer_board");
   if (error) return say(error.message, true);
+  const paths = data.map(w => w.sample_path).filter(Boolean), samples = {};
+  if (paths.length) {
+    const signed = await db.storage.from("samples").createSignedUrls(paths, 3600);
+    for (const f of signed.data || []) samples[f.path] = f.signedUrl;
+  }
   const select = form.elements.writer, chosen = select.value;
   select.length = 1;
   const rows = data.map(w => {
@@ -93,15 +100,12 @@ async function loadBoard() {
     const rating = w.ratings ? `${w.stars} of 5 (${w.ratings})` : "Not rated yet";
     box.append(el("h3", w.name), el("p", `${w.course}, semester ${w.semester}`),
       el("p", [rating, `${w.done} done`, w.diagrams && "diagrams", w.urgent && "urgent"].filter(Boolean).join(" · "), "small soft"));
-    if (w.sample_path) {
-      const see = button("See handwriting", async () => {
-        const { data, error } = await db.storage.from("samples").createSignedUrl(w.sample_path, 600);
-        if (error) return say(error.message, true);
-        const img = el("img", undefined, "sample");
-        img.src = data.signedUrl; img.alt = `Handwriting sample from ${w.name}`;
-        see.replaceWith(img);
-      }, "link");
-      box.append(see);
+    if (samples[w.sample_path]) {
+      const img = el("img", undefined, "sample");
+      img.src = samples[w.sample_path];
+      img.alt = `Handwriting sample from ${w.name}`;
+      img.loading = "lazy";
+      box.prepend(img);
     }
     if (w.id !== me.id) {
       const option = el("option", `${w.name} (${rating})`);
@@ -112,12 +116,13 @@ async function loadBoard() {
     return box;
   });
   select.value = chosen;
-  $("board").replaceChildren(...(rows.length ? rows : [el("p", "No approved writers yet. You can still post a request.")]));
+  $("board").replaceChildren(...(rows.length ? rows : [el("p", "No approved writers yet. You can still post a request.", "empty")]));
 }
 
 function pick(id) {
   form.elements.writer.value = id;
   location.hash = "requests";
+  show();   // hashchange fires later, and a hidden field cannot take focus
   form.elements.subject.focus();
 }
 
@@ -136,7 +141,7 @@ async function load() {
   const done = new Set((rated.data || []).map(r => r.request_id));
   logs.clear();
   $("list").replaceChildren(...data.map(r => card(r, done.has(r.id))));
-  if (!data.length) $("list").append(el("p", profile.is_customer ? "Nothing yet. Post your first request above." : "No open work right now."));
+  if (!data.length) $("list").append(el("p", profile.is_customer ? "Nothing yet. Your first request will show up here." : "No open work right now. New requests appear here on their own.", "empty"));
 }
 
 async function call(fn, args) {
@@ -254,7 +259,8 @@ function chat(id, isBlocked) {
 function addMessage(m) {
   const log = logs.get(m.request_id);
   if (!log || log.querySelector(`[data-id="${m.id}"]`)) return;
-  const line = el("p", `${m.sender === me.id ? "You" : names[m.sender] || "Them"}: ${m.body}`);
+  const mine = m.sender === me.id;
+  const line = el("p", mine ? m.body : `${names[m.sender] || "Them"}: ${m.body}`, mine ? "me" : "");
   line.dataset.id = m.id;
   log.append(line);
   log.scrollTop = log.scrollHeight;

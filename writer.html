@@ -4,15 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InkLink | Write and earn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-role="writer">
-<main>
-  <header><a class="logo" href="index.html">InkLink</a><nav><a href="app.html">My requests</a></nav></header>
-  <h1>Write and earn</h1>
-  <p>Tell us what you can take on and show one page of your handwriting. The team checks it before you can accept work.</p>
-  <div id="signin"><button class="btn" id="google" type="button">Continue with Google</button></div>
-  <form id="profile" class="block" hidden>
+<header class="top"><a class="logo" href="index.html">InkLink</a><nav><a href="app.html">My requests</a></nav></header>
+<main class="split">
+  <div class="side">
+    <h1>Write and earn</h1>
+    <p>Tell us what you can take on and show one page of your handwriting. The team checks it before you can accept work.</p>
+    <div class="sheet" aria-hidden="true"><p>Upload one page.</p><p>The team checks it.</p><p>You choose your work.</p></div>
+  </div>
+  <div class="pane">
+    <div id="signin">
+      <h2>Sign in to start</h2>
+      <p class="soft" style="margin:12px 0 22px">We use your Google name and email. You'll add your college details next.</p>
+      <button class="btn" id="google" type="button">Continue with Google</button>
+    </div>
+    <form id="profile" hidden>
     <div class="grid">
       <label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
       <label>WhatsApp number (only the team sees it)<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric"></label>
@@ -28,11 +39,13 @@
     <p class="small soft">Signed-in students can see your sample once you're approved, so leave your name and roll number off it.</p>
     <label class="check"><input type="checkbox" name="diagrams"> I can draw diagrams</label>
     <label class="check"><input type="checkbox" name="urgent"> I can take urgent orders (24 hours or less)</label>
-    <label class="check"><input type="checkbox" required> I agree to the <a href="privacy.html" target="_blank">privacy note</a>.</label>
+    <label class="check"><input type="checkbox" required> <span>I agree to the <a href="privacy.html" target="_blank">privacy note</a>.</span></label>
     <button class="btn" type="submit">Save</button>
   </form>
-  <p id="status" role="status"></p>
+    <p id="status" role="status"></p>
+  </div>
 </main>
+<footer><span>A student project, not affiliated with GGSIPU.</span><span><a href="privacy.html">Privacy</a><a href="mailto:hackthonswinner@gmail.com">Contact us</a></span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="common.js"></script>
 <script src="signup.js"></script>

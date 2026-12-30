@@ -5,65 +5,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InkLink | Handwritten assignments, by students near you</title>
 <meta name="description" content="Find a student nearby to write your handwritten assignment, or earn by writing. Starting at BVCOE, IPU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top">
+  <a class="logo" href="index.html">InkLink</a>
+  <nav><a href="#prices">Prices</a><a href="#how">How it works</a><a href="app.html">Sign in</a></nav>
+</header>
 <main>
-  <header>
-    <a class="logo" href="index.html">InkLink</a>
-    <nav><a href="app.html">Sign in</a></nav>
-  </header>
-
-  <h1>Assignment due, and no time to write it out?</h1>
-  <p>Find a student from your college who will. See their handwriting before you choose. Starting at Bharati Vidyapeeth's College of Engineering.</p>
-  <a class="btn" href="customer.html">I need writing</a>
-  <a class="btn plain" href="writer.html">I want to write</a>
-
-  <section>
-    <h2>What it costs</h2>
-    <table>
-      <thead><tr><th>Needed</th><th>Normal page</th><th>With diagram</th></tr></thead>
-      <tbody>
-        <tr><td>After 24 hours</td><td>₹10</td><td>₹12</td></tr>
-        <tr><td>Within 24 hours</td><td>₹15</td><td>₹17</td></tr>
-        <tr><td>In 2–3 hours</td><td>₹20</td><td>₹22</td></tr>
-      </tbody>
-    </table>
-    <p class="small soft">One page is one side of a sheet. Urgent work depends on a writer accepting it.</p>
-  </section>
-
-  <section>
-    <h2>Work out yours</h2>
-    <div class="grid">
-      <label>Normal pages<input id="normal" type="number" min="0" value="10"></label>
-      <label>Diagram pages<input id="diagram" type="number" min="0" value="0"></label>
-      <label>Needed<select id="speed"><option value="0">After 24 hours</option><option value="1">Within 24 hours</option><option value="2">In 2–3 hours</option></select></label>
+  <section class="hero">
+    <div class="pitch">
+      <h1>Assignment due? Get it <mark>handwritten</mark> by a student nearby.</h1>
+      <p>See their handwriting, agree on a time, and collect it on campus. Starting at Bharati Vidyapeeth's College of Engineering.</p>
+      <div class="actions"><a class="btn hi" href="customer.html">I need writing</a><a class="btn ghost" href="writer.html">I want to write</a></div>
     </div>
-    <output class="total" id="total" aria-live="polite"></output>
-    <details>
-      <summary>Not sure how many pages? Paste the text.</summary>
-      <textarea id="text" rows="4" aria-label="Assignment text"></textarea>
-      <p class="small soft" id="estimate">Counted on your device. Nothing is uploaded.</p>
-    </details>
+    <div class="desk" aria-hidden="true">
+      <div class="sheet under"></div>
+      <div class="sheet">
+        <div class="date">Page 7</div>
+        <div class="title">Experiment 4: Convex lens</div>
+        <div>Aim: To find the focal length of a convex lens</div>
+        <div>by plotting a graph between u and v.</div>
+        <svg class="ray" viewBox="0 0 480 216" fill="none" stroke="#1c2f9f" stroke-width="2" stroke-linecap="round">
+          <path d="M8 109c150-2 310 2 464-1"/><path d="M240 24c26 50 26 118 0 168-26-50-26-118 0-168Z" fill="#dfe6ff"/>
+          <path d="M92 108V52m-7 11 7-12 7 12"/><path d="M92 52h148l176 124M92 52l324 124" stroke="#d4313d"/><path d="M388 108l0 57m-6-10 6 11 7-11"/>
+          <g fill="#1c2f9f" stroke="none" font-family="Kalam,cursive" font-size="17"><text x="70" y="48">A</text><text x="84" y="130">B</text><text x="146" y="130">F</text><text x="316" y="100">F'</text><text x="232" y="214">O</text></g>
+          <circle cx="152" cy="109" r="3" fill="#1c2f9f"/><circle cx="321" cy="109" r="3" fill="#1c2f9f"/>
+        </svg>
+        <div>Formula: 1/f = 1/v &minus; 1/u</div>
+        <div>Observation: The image is real and inverted.</div>
+        <div>As u increases, v decreases and the image</div><div>becomes smaller.</div>
+      </div>
+      <svg class="pen" viewBox="0 0 420 44"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#e4e8f7"/><stop offset="1" stop-color="#a9b2d6"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#4a64ee"/><stop offset="1" stop-color="#0d1a6b"/></linearGradient></defs>
+        <path d="M2 22 44 9v26Z" fill="#c4a063"/><path d="M2 22l12-4v8Z" fill="#11163a"/><rect x="42" y="6" width="238" height="32" rx="3" fill="url(#g)"/><rect x="54" y="19" width="214" height="6" rx="3" fill="#1b36c9" opacity=".55"/><rect x="276" y="3" width="136" height="38" rx="8" fill="url(#b)"/><rect x="292" y="0" width="104" height="8" rx="4" fill="#0d1a6b"/></svg>
+    </div>
   </section>
 
-  <section>
-    <h2>How it works</h2>
-    <ol>
-      <li>Sign in with Google and post what you need and by when.</li>
-      <li>Pick a writer, or let the first available one take it.</li>
-      <li>Once they accept, chat, share files and agree where to meet.</li>
-      <li>Collect your work and rate each other.</li>
-    </ol>
+  <section class="prices" id="prices">
+    <div class="rates">
+      <h2>From ₹10 a page. Urgent costs more.</h2>
+      <table>
+        <thead><tr><th>Needed</th><th>Normal page</th><th>With diagram</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">After 24 hours</th><td>₹10</td><td>₹12</td></tr>
+          <tr><th scope="row">Within 24 hours</th><td>₹15</td><td>₹17</td></tr>
+          <tr><th scope="row">In 2–3 hours</th><td>₹20</td><td>₹22</td></tr>
+        </tbody>
+      </table>
+      <p class="small soft">One page is one side of a sheet. Urgent work depends on a writer accepting it.</p>
+    </div>
+    <div class="calc">
+      <h2>What will yours cost?</h2>
+      <div class="grid">
+        <label>Normal pages<input id="normal" type="number" min="0" value="10"></label>
+        <label>Diagram pages<input id="diagram" type="number" min="0" value="2"></label>
+        <label class="wide">Needed<select id="speed"><option value="0">After 24 hours</option><option value="1">Within 24 hours</option><option value="2">In 2–3 hours</option></select></label>
+      </div>
+      <output class="total" id="total" aria-live="polite"></output>
+      <details>
+        <summary>Not sure how many pages? Paste the text.</summary>
+        <textarea id="text" rows="4" aria-label="Assignment text"></textarea>
+        <p class="small" id="estimate">Counted on your device. Nothing is uploaded.</p>
+      </details>
+    </div>
   </section>
 
-  <section>
-    <h2>If you write</h2>
-    <p>Joining is free. Upload a photo of one handwritten page; the team checks it before you can accept work.</p>
+  <section class="band kraft">
+    <div class="lead"><h2>Pick the handwriting you like</h2><p>Every writer uploads a page, and the team checks it. You see it before you choose. These three are examples, not real writers.</p></div>
+    <div class="hands" aria-hidden="true">
+      <div class="sheet"><div>Ohm's law states that the current</div><div>through a conductor is directly</div><div>proportional to the voltage</div><div>across it.</div><div>V = IR</div></div>
+      <div class="sheet h2nd"><div>Ohm's law states that the current</div><div>through a conductor is directly</div><div>proportional to the voltage</div><div>across it.</div><div>V = IR</div></div>
+      <div class="sheet h3rd"><div>Ohm's law states that the current</div><div>through a conductor is directly</div><div>proportional to the voltage</div><div>across it.</div><div>V = IR</div></div>
+    </div>
   </section>
 
-  <footer>A student project, not affiliated with GGSIPU. <a href="privacy.html">Privacy</a> · <a href="mailto:hackthonswinner@gmail.com">Contact us</a></footer>
+  <section class="how" id="how">
+    <div class="need">
+      <h2>When you need writing</h2>
+      <ol class="steps">
+        <li><h3>Post it</h3><p>Sign in with Google. Say what you need, how many pages and by when.</p></li>
+        <li><h3>Choose a writer</h3><p>Pick someone, or let the first available writer take it.</p></li>
+        <li><h3>Talk it through</h3><p>Once they accept, chat, share files and agree where to meet.</p></li>
+        <li><h3>Collect and rate</h3><p>Get your pages, then rate each other.</p></li>
+      </ol>
+    </div>
+    <div class="write">
+      <h2>Good handwriting? Get paid for it.</h2>
+      <p>Joining is free. Upload one handwritten page, and take work once the team approves you. You decide what to accept.</p>
+      <a class="btn hi" href="writer.html">Become a writer</a>
+    </div>
+  </section>
 </main>
+<footer><span>A student project, not affiliated with GGSIPU.</span><span><a href="privacy.html">Privacy</a><a href="mailto:hackthonswinner@gmail.com">Contact us</a></span></footer>
 <script src="prices.js"></script>
 <script>
   const $ = id => document.getElementById(id);
