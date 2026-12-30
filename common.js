@@ -19,6 +19,17 @@ function say(text, isError) {
   box.className = isError ? "error" : "";
 }
 
+// Runs a form's submit handler, ignoring more clicks until it finishes.
+function onSubmit(form, action) {
+  let busy = false;
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (busy) return;
+    busy = true;
+    try { await action(); } finally { busy = false; }
+  };
+}
+
 async function currentUser() {
   const { data } = await db.auth.getSession();
   return data.session ? data.session.user : null;

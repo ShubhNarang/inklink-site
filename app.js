@@ -21,7 +21,7 @@ const form = $("new");
   if (profile.is_customer) {
     form.hidden = false;
     $("work").classList.remove("solo");
-    form.onsubmit = post;
+    onSubmit(form, post);
     form.oninput = price;
     const soon = new Date(Date.now() + 48 * 36e5);
     form.elements.due.value = new Date(soon - soon.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
@@ -55,14 +55,18 @@ function price() {
   const f = form.elements;
   const due = new Date(f.due.value).getTime();
   if (!due) return;
+  if (due < Date.now() + 36e5) {   // the database refuses these
+    $("price").textContent = "";
+    $("tier").textContent = "Pick a time at least 1 hour from now.";
+    return;
+  }
   const tier = tierFor(due);
   const [n, d] = RATES[tier];
   $("price").textContent = "₹" + ((Number(f.normal_pages.value) || 0) * n + (Number(f.diagram_pages.value) || 0) * d);
   $("tier").textContent = `Price for work needed ${TIERS[tier]}.`;
 }
 
-async function post(event) {
-  event.preventDefault();
+async function post() {
   const f = form.elements;
   const { error } = await db.from("requests").insert({
     writer: f.writer.value || null,
@@ -247,8 +251,7 @@ function chat(id, isBlocked) {
   input.value = drafts.get(id) || "";
   input.oninput = () => drafts.set(id, input.value);
   send.append(input, el("button", "Send", "btn"));
-  send.onsubmit = async event => {
-    event.preventDefault();
+  onSubmit(send, async () => {
     const body = input.value.trim();
     if (!body) return;
     const { data, error } = await db.from("messages").insert({ request_id: id, body }).select().single();
@@ -256,7 +259,7 @@ function chat(id, isBlocked) {
     input.value = "";
     drafts.delete(id);
     addMessage(data);
-  };
+  });
   wrap.append(send);
   return wrap;
 }
@@ -283,12 +286,11 @@ function rating(id, ratee) {
   comment.maxLength = 300; comment.placeholder = "Comment (optional)";
   comment.setAttribute("aria-label", "Comment");
   f.append(stars, comment, el("button", "Rate", "btn"));
-  f.onsubmit = async event => {
-    event.preventDefault();
+  onSubmit(f, async () => {
     const { error } = await db.from("ratings").insert({ request_id: id, ratee, stars: Number(stars.value), comment: comment.value.trim() });
     say(error ? error.message : "Thanks for rating.", !!error);
     refresh();
-  };
+  });
   return f;
 }
 

@@ -25,8 +25,7 @@ const form = $("profile");
   if (contact) form.elements.phone.value = contact.phone;
   if (profile?.sample_path && $("have")) $("have").hidden = false;
 
-  form.onsubmit = async event => {
-    event.preventDefault();
+  onSubmit(form, async () => {
     const input = form.elements;
     const row = {
       name: input.name.value.trim(), college: input.college.value,
@@ -55,5 +54,5 @@ const form = $("profile");
     if (phone.error) return say(phone.error.message, true);
     if (file && profile?.sample_path) await db.storage.from("samples").remove([profile.sample_path]);
     location.href = "app.html";
-  };
+  });
 })();
