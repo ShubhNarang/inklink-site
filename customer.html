@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkLink | Get your writing done</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="customer">
+<main>
+  <header><a class="logo" href="index.html">InkLink</a><nav><a href="app.html">My requests</a></nav></header>
+  <h1>Get your writing done</h1>
+  <p>Add your details once. Then post what you need and by when.</p>
+  <div id="signin"><button class="btn" id="google" type="button">Continue with Google</button></div>
+  <form id="profile" class="block" hidden>
+    <div class="grid">
+      <label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+      <label>WhatsApp number (only the team sees it)<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric"></label>
+      <label>College<select name="college" required><option>Bharati Vidyapeeth's College of Engineering</option></select></label>
+      <label>Course<select name="course" required><option value="">Choose your course</option><option>B.Tech CSE</option><option>B.Tech CSE (AI &amp; ML)</option><option>B.Tech CSE (AI &amp; Data Science)</option><option>B.Tech Computer Science &amp; Business Systems</option><option>B.Tech IT</option><option>B.Tech ECE</option><option>B.Tech EEE</option><option>B.Tech Instrumentation &amp; Control</option><option>Other</option></select></label>
+      <label>Semester<select name="semester" required><option value="">Choose your semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    </div>
+    <label class="check"><input type="checkbox" required> I agree to the <a href="privacy.html" target="_blank">privacy note</a>.</label>
+    <button class="btn" type="submit">Save</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="common.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>

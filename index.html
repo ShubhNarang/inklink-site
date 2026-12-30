@@ -3,169 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InkLink | Writer list for IPU students</title>
-<style>
-  :root{--ink:#1b1f3b;--blue:#2b50d8;--paper:#fbf8ef;--red:#c9353a;--yellow:#ffd84d;--line:#d9e2f5}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.6;
-       background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
-  main{max-width:720px;margin:0 auto;padding:24px 20px 48px}
-  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .logo{font-weight:800;font-size:1.4rem}
-  .tag{background:var(--ink);color:#fff;border-radius:99px;padding:4px 14px;font-size:.85rem}
-  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.15;margin:40px 0 12px}
-  h1 span{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
-  h2{margin:0 0 12px;font-size:1.4rem}
-  section{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px;margin-top:28px}
-  .btn{display:inline-block;background:var(--blue);color:#fff;padding:12px 24px;border-radius:10px;
-       text-decoration:none;font-weight:700}
-  button.btn{border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
-  .btn:disabled{background:#6b7090;cursor:default}
-  .check{font-weight:400;margin-top:12px}
-  .check input{width:auto;margin-right:8px}
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
-  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-  label{display:block;font-weight:600;font-size:.95rem}
-  input,select{width:100%;margin-top:4px;padding:10px;font:inherit;border:2px solid var(--line);border-radius:8px;background:#fff}
-  output{display:block;margin-top:16px;font-size:2rem;font-weight:800;color:var(--blue)}
-  footer{margin-top:28px;font-size:.85rem;color:#4a4f6a}
-</style>
+<title>InkLink | Handwritten assignments, by students near you</title>
+<meta name="description" content="Find a student nearby to write your handwritten assignment, or earn by writing. Starting at BVCOE, IPU.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header>
-    <div class="logo">InkLink</div>
-    <div class="tag">For IPU students</div>
+    <a class="logo" href="index.html">InkLink</a>
+    <nav><a href="app.html">Sign in</a></nav>
   </header>
 
-  <h1>Neat handwriting? <span>Earn from it.</span></h1>
-  <p>We're building a way to connect IPU students who need writing work with students nearby who can write it. There are no orders yet. Right now we're making our first list of writers.</p>
-  <a class="btn" href="#join">Join the writer list</a>
+  <h1>Assignment due, and no time to write it out?</h1>
+  <p>Find a student from your college who will. See their handwriting before you choose. Starting at Bharati Vidyapeeth's College of Engineering.</p>
+  <a class="btn" href="customer.html">I need writing</a>
+  <a class="btn plain" href="writer.html">I want to write</a>
 
   <section>
-    <h2>How it will work</h2>
-    <ol>
-      <li>Join the list. We'll ask for a handwriting sample on WhatsApp.</li>
-      <li>When work opens, you get matched with a student nearby.</li>
-      <li>You chat, agree on the work and arrange pickup yourselves.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Price per page</h2>
+    <h2>What it costs</h2>
     <table>
-      <thead><tr><th>Delivery</th><th>Normal page</th><th>With diagram</th></tr></thead>
+      <thead><tr><th>Needed</th><th>Normal page</th><th>With diagram</th></tr></thead>
       <tbody>
-        <tr><td>More than 24 hours</td><td>₹10</td><td>₹12</td></tr>
+        <tr><td>After 24 hours</td><td>₹10</td><td>₹12</td></tr>
         <tr><td>Within 24 hours</td><td>₹15</td><td>₹17</td></tr>
         <tr><td>In 2–3 hours</td><td>₹20</td><td>₹22</td></tr>
       </tbody>
     </table>
-    <p>One page means one side of a sheet. Urgent work depends on a writer accepting it.</p>
+    <p class="small soft">One page is one side of a sheet. Urgent work depends on a writer accepting it.</p>
   </section>
 
   <section>
-    <h2>Price calculator</h2>
-    <div class="calc">
-      <label>Normal pages<input id="normal" type="number" min="0" step="1" value="10"></label>
-      <label>Diagram pages<input id="diagram" type="number" min="0" step="1" value="0"></label>
-      <label>Needed
-        <select id="speed">
-          <option value="0">More than 24 hours</option>
-          <option value="1">Within 24 hours</option>
-          <option value="2">In 2–3 hours</option>
-        </select>
-      </label>
+    <h2>Work out yours</h2>
+    <div class="grid">
+      <label>Normal pages<input id="normal" type="number" min="0" value="10"></label>
+      <label>Diagram pages<input id="diagram" type="number" min="0" value="0"></label>
+      <label>Needed<select id="speed"><option value="0">After 24 hours</option><option value="1">Within 24 hours</option><option value="2">In 2–3 hours</option></select></label>
     </div>
-    <output id="total" aria-live="polite"></output>
+    <output class="total" id="total" aria-live="polite"></output>
+    <details>
+      <summary>Not sure how many pages? Paste the text.</summary>
+      <textarea id="text" rows="4" aria-label="Assignment text"></textarea>
+      <p class="small soft" id="estimate">Counted on your device. Nothing is uploaded.</p>
+    </details>
   </section>
 
-  <section id="join">
-    <h2>Join as a writer</h2>
-    <p>Joining is free. There is no work yet, so we're making our first list.</p>
-    <form id="signup">
-      <div class="calc">
-        <label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
-        <label>WhatsApp number<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric" title="10-digit mobile number" autocomplete="tel-national"></label>
-        <label style="grid-column:1/-1">College
-          <select name="college" required>
-            <option>Bharati Vidyapeeth's College of Engineering</option>
-          </select>
-        </label>
-        <label>Course
-          <select name="course" required>
-            <option value="">Choose your course</option>
-            <option>B.Tech CSE</option>
-            <option>B.Tech CSE (AI &amp; ML)</option>
-            <option>B.Tech CSE (AI &amp; Data Science)</option>
-            <option>B.Tech Computer Science &amp; Business Systems</option>
-            <option>B.Tech IT</option>
-            <option>B.Tech ECE</option>
-            <option>B.Tech EEE</option>
-            <option>B.Tech Instrumentation &amp; Control</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Semester
-          <select name="semester" required>
-            <option value="">Choose your semester</option>
-            <option>1</option><option>2</option><option>3</option><option>4</option>
-            <option>5</option><option>6</option><option>7</option><option>8</option>
-          </select>
-        </label>
-        <label>Pages you can write a week<input name="pages_per_week" type="number" required min="1" max="200"></label>
-      </div>
-      <label class="check"><input type="checkbox" name="diagrams"> I can draw diagrams</label>
-      <label class="check"><input type="checkbox" name="urgent"> I can take urgent orders (24 hours or less)</label>
-      <label class="check"><input type="checkbox" name="consent" required> Use my details to match me with writing work. I can ask for them to be deleted.</label>
-      <button class="btn" id="send" type="submit">Join the writer list</button>
-      <p id="status" role="status"></p>
-    </form>
+  <section>
+    <h2>How it works</h2>
+    <ol>
+      <li>Sign in with Google and post what you need and by when.</li>
+      <li>Pick a writer, or let the first available one take it.</li>
+      <li>Once they accept, chat, share files and agree where to meet.</li>
+      <li>Collect your work and rate each other.</li>
+    </ol>
   </section>
 
-  <footer>InkLink is a student project. It is not affiliated with or endorsed by GGSIPU.</footer>
+  <section>
+    <h2>If you write</h2>
+    <p>Joining is free. Upload a photo of one handwritten page; the team checks it before you can accept work.</p>
+  </section>
+
+  <footer>A student project, not affiliated with GGSIPU. <a href="privacy.html">Privacy</a> · <a href="mailto:hackthonswinner@gmail.com">Contact us</a></footer>
 </main>
+<script src="prices.js"></script>
 <script>
-  // From your Supabase project. Use only the publishable (anon) key, never the secret one.
-  const SUPABASE_URL = "https://tpjebwwmfqkxhwzabfpk.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_h0AoOHD4HvXwBVUPpLHvGw_z0WLI45A";
-
-  const form = document.getElementById("signup");
-  const send = document.getElementById("send");
-  const status = document.getElementById("status");
-  if (!SUPABASE_URL || !SUPABASE_KEY) { send.disabled = true; send.textContent = "Sign-up opens soon"; }
-
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    const row = Object.fromEntries(new FormData(form));
-    row.name = row.name.trim();
-    row.semester = Number(row.semester);
-    row.pages_per_week = Number(row.pages_per_week);
-    ["diagrams", "urgent", "consent"].forEach(k => row[k] = k in row);
-    send.disabled = true;
-    status.textContent = "Sending…";
-    try {
-      const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" };
-      if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + SUPABASE_KEY;
-      const res = await fetch(SUPABASE_URL + "/rest/v1/writers", { method: "POST", headers, body: JSON.stringify(row) });
-      if (res.status === 409) status.textContent = "This number is already on the list.";
-      else if (!res.ok) throw new Error(res.status);
-      else { form.reset(); status.textContent = "You're on the list. We'll message you on WhatsApp."; }
-    } catch {
-      status.textContent = "That didn't send. Check your internet and try again.";
-    }
-    send.disabled = false;
-  });
-
-  const RATES = [[10, 12], [15, 17], [20, 22]];
   const $ = id => document.getElementById(id);
-  const pages = id => Math.max(0, Math.floor(Number($(id).value) || 0));
+  const count = id => Math.max(0, Math.floor(Number($(id).value) || 0));
   function update() {
     const [n, d] = RATES[$("speed").value];
-    $("total").textContent = "₹" + (pages("normal") * n + pages("diagram") * d);
+    $("total").textContent = "₹" + (count("normal") * n + count("diagram") * d);
   }
   ["normal", "diagram", "speed"].forEach(id => $(id).addEventListener("input", update));
+  $("text").addEventListener("input", () => {
+    const words = $("text").value.split(/\s+/).filter(Boolean).length;
+    const pages = Math.ceil(words / 200);
+    $("estimate").textContent = `${words} words, about ${pages} handwritten pages. Handwriting varies, so treat it as a guess.`;
+    $("normal").value = pages;
+    update();
+  });
   update();
 </script>
 </body>

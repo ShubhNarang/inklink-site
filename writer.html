@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkLink | Write and earn</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="writer">
+<main>
+  <header><a class="logo" href="index.html">InkLink</a><nav><a href="app.html">My requests</a></nav></header>
+  <h1>Write and earn</h1>
+  <p>Tell us what you can take on and show one page of your handwriting. The team checks it before you can accept work.</p>
+  <div id="signin"><button class="btn" id="google" type="button">Continue with Google</button><p class="small">Can't sign in yet? <a href="waitlist.html">Join the writer waiting list</a>.</p></div>
+  <form id="profile" class="block" hidden>
+    <div class="grid">
+      <label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+      <label>WhatsApp number (only the team sees it)<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric"></label>
+      <label>College<select name="college" required><option>Bharati Vidyapeeth's College of Engineering</option></select></label>
+      <label>Course<select name="course" required><option value="">Choose your course</option><option>B.Tech CSE</option><option>B.Tech CSE (AI &amp; ML)</option><option>B.Tech CSE (AI &amp; Data Science)</option><option>B.Tech Computer Science &amp; Business Systems</option><option>B.Tech IT</option><option>B.Tech ECE</option><option>B.Tech EEE</option><option>B.Tech Instrumentation &amp; Control</option><option>Other</option></select></label>
+      <label>Semester<select name="semester" required><option value="">Choose your semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+    </div>
+    <div class="grid">
+      <label>Pages you can write a week<input name="pages_per_week" type="number" required min="1" max="200"></label>
+      <label>Photo of one handwritten page<input name="sample" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <p class="small soft" id="have" hidden>A sample is already saved. Uploading a new one means it gets checked again.</p>
+    <p class="small soft">Signed-in students can see your sample once you're approved, so leave your name and roll number off it.</p>
+    <label class="check"><input type="checkbox" name="diagrams"> I can draw diagrams</label>
+    <label class="check"><input type="checkbox" name="urgent"> I can take urgent orders (24 hours or less)</label>
+    <label class="check"><input type="checkbox" required> I agree to the <a href="privacy.html" target="_blank">privacy note</a>.</label>
+    <button class="btn" type="submit">Save</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="common.js"></script>
+<script src="signup.js"></script>
+</body>
+</html>
