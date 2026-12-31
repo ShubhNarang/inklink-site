@@ -46,7 +46,8 @@ let writers = [], readyBy = 2;   // gallery cards, and the slowest availability 
   }
   if (profile.is_writer) {   // already one: the same box edits their details
     $("invite").textContent = "Your writer details";
-    $("invitenote").textContent = "Change your handwriting page or speed";
+    $("invitenote").textContent = "Update your sample page or how fast you finish.";
+    $("invitebtn").textContent = "Edit my details";
   }
   $("delete").onclick = removeAccount;
   db.rpc("is_admin").then(({ data }) => { $("admin").hidden = data !== true; });

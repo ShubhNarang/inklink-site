@@ -300,10 +300,10 @@ input,select,textarea{box-shadow:inset 0 2px 4px #0a144d1a}
 #board .writercard h3{margin-top:10px}.writercard .facts{display:flex;flex-wrap:wrap;gap:6px}
 #board .writercard .btn{margin:auto 0 0;justify-content:center}
 .writercard .facts+.btn{margin-top:auto}.writercard .facts{margin:6px 0 14px}
-.shot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+.shot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:2/1;max-height:190px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
   background:#eff0f6;color:var(--soft);font:inherit;cursor:zoom-in}
 .shot:not(:has(img)){cursor:default}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}   /* a strip of the page; tap for all of it */
 .shot span{position:absolute;right:8px;bottom:8px;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;font-size:13px}
 #zoom{width:min(96vw,900px);max-height:94vh;padding:12px;border:0;border-radius:16px;box-shadow:var(--high)}
 #zoom::backdrop{background:#060d3dd9}
@@ -315,8 +315,8 @@ input,select,textarea{box-shadow:inset 0 2px 4px #0a144d1a}
 @media(max-width:600px){
   #board{gap:0;margin:14px -5vw 0;grid-template-columns:minmax(0,1fr)}
   #board .item.writercard{gap:0;padding:0;border:0;border-radius:0;box-shadow:none;border-bottom:8px solid #f3f5fd}
-  .shot{aspect-ratio:2/1;border:0;border-radius:0}
-  .shot img{object-fit:cover;object-position:top left}
+  .shot{aspect-ratio:3/1;border:0;border-radius:0}
+  .shot img{object-position:center}
   .writercard .about{flex-direction:row;align-items:center;gap:10px;padding:8px 12px 10px}
   .writercard .about>.face{display:grid}
   .writercard .words{flex:1}
@@ -345,4 +345,18 @@ input,select,textarea{box-shadow:inset 0 2px 4px #0a144d1a}
 .menurow::after{content:"›";color:var(--soft);font-size:24px}
 .blockedlist,.danger{padding:16px 18px}.blockedlist h3,.danger h3{font-size:18px;margin-bottom:6px}
 .danger p{color:var(--soft);font-size:15px}
-.invite{margin-top:16px;max-width:560px;border:2px solid var(--yellow)}
+.join{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:18px;padding:18px 24px;border-radius:16px;color:#fff;box-shadow:var(--lift);background:radial-gradient(120% 180% at 10% 0,#4560f2,var(--blue) 65%,#1429a8)}
+.join h3{font-size:24px}.join p{color:#e6eaff;margin-top:4px}
+@media(max-width:860px){.join{gap:10px;padding:16px}.join h3{font-size:21px}.join p{font-size:14px;line-height:1.4}.join .btn{min-height:40px;padding:6px 18px}}
+/* A request card's own buttons: small, and kept to the right. */
+.doing{justify-content:flex-end;gap:8px;margin-top:12px}
+.doing .btn,.doing .link{margin:0;min-height:34px;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.doing .link{border:1.5px solid var(--line);background:#fff;text-decoration:none}
+.doing .link:hover{background:#f3f5fd;border-color:currentColor}
+.doing form .btn{min-height:40px}
+footer{align-items:center;row-gap:18px}footer>span:last-child{margin-left:auto}
+/* Instagram is what we want people to follow, so it stands out from the other footer links. */
+footer a.insta{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:750;text-decoration:none;padding:7px 16px;border-radius:99px}
+footer a.insta:hover{background:#fff}
+
+@media(max-width:600px){footer>span:last-child{margin-left:0;width:100%;border-top:1px solid #ffffff2e;padding-top:14px}}
