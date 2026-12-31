@@ -27,6 +27,12 @@ const form = $("new");
     form.oninput = price;
     const soon = new Date(Date.now() + 48 * 36e5);
     form.elements.due.value = new Date(soon - soon.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    const kept = JSON.parse(globalThis.sessionStorage?.getItem("pages") || "null");   // counted on the home page
+    if (kept) {
+      form.elements.normal_pages.value = kept.normal;
+      form.elements.diagram_pages.value = kept.diagram;
+      globalThis.sessionStorage.removeItem("pages");
+    }
     price();
   }
   $("delete").onclick = removeAccount;

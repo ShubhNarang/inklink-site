@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="prefetch" href="customer.html">
 <link rel="prefetch" href="writer.html">
 </head>
@@ -75,11 +75,26 @@
         <label class="wide">Needed<select id="speed"><option value="0">After 24 hours</option><option value="1">Within 24 hours</option><option value="2">In 2–3 hours</option></select></label>
       </div>
       <output class="total" id="total" aria-live="polite"></output>
-      <details>
-        <summary>Not sure how many pages? Paste the text.</summary>
-        <textarea id="text" rows="4" aria-label="Assignment text"></textarea>
-        <p class="small" id="estimate">Counted on your device. Nothing is uploaded.</p>
+      <details class="finder">
+        <summary class="btn plain">Not sure how many pages?</summary>
+        <label class="btn upload">Upload your question paper<input id="paper" type="file" accept="image/*,application/pdf"></label>
+        <label>Or type your questions, one on each line<textarea id="questions" rows="4"></textarea></label>
+        <p class="small" id="paper-status" aria-live="polite">Photo or PDF. It is read on your device and not uploaded.</p>
+        <ul class="sizes" id="sizes"></ul>
       </details>
+      <div class="next">
+        <div id="join" hidden><button class="btn" id="google" type="button">Sign up with Google to choose a writer</button></div>
+        <a class="btn" id="finish" href="customer.html" hidden>Finish signing up to choose a writer</a>
+        <button class="btn" id="choose" type="button" hidden>Choose your writer</button>
+        <form id="order" hidden>
+          <label>Subject<input name="subject" required maxlength="80" placeholder="e.g. Physics lab file"></label>
+          <label>Needed by<input name="due" type="datetime-local" required></label>
+          <fieldset id="writers"><legend>Writer</legend></fieldset>
+          <button class="btn" type="submit">Post request</button>
+        </form>
+        <p id="status" role="status"></p>
+        <a id="mine" href="app.html" hidden>Open My requests</a>
+      </div>
     </div>
   </section>
 
@@ -122,21 +137,18 @@
 <footer><span>A student project, not affiliated with GGSIPU.</span><span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://www.instagram.com/inklinkcampus/">Instagram</a><a href="mailto:hackthonswinner@gmail.com">Contact us</a></span></footer>
 <script src="prices.js?v=4"></script>
 <script>
-  const $ = id => document.getElementById(id);
-  const count = id => Math.max(0, Math.floor(Number($(id).value) || 0));
+  const byId = id => document.getElementById(id);
+  const count = id => Math.max(0, Math.floor(Number(byId(id).value) || 0));
   function update() {
-    const [n, d] = RATES[$("speed").value];
-    $("total").textContent = "₹" + (count("normal") * n + count("diagram") * d);
+    const [n, d] = RATES[byId("speed").value];
+    byId("total").textContent = "₹" + (count("normal") * n + count("diagram") * d);
   }
-  ["normal", "diagram", "speed"].forEach(id => $(id).addEventListener("input", update));
-  $("text").addEventListener("input", () => {
-    const words = $("text").value.split(/\s+/).filter(Boolean).length;
-    const pages = Math.ceil(words / 200);
-    $("estimate").textContent = `${words} words, about ${pages} handwritten pages. Handwriting varies, so treat it as a guess.`;
-    $("normal").value = pages;
-    update();
-  });
+  ["normal", "diagram", "speed"].forEach(id => byId(id).addEventListener("input", update));
   update();
 </script>
+<script src="estimate.js?v=3"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="common.js?v=4"></script>
+<script defer src="next.js?v=1"></script>
 </body>
 </html>

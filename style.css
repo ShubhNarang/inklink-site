@@ -213,3 +213,25 @@ input,select,textarea{box-shadow:inset 0 2px 4px #0a144d1a}
 .cards .item{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--lift);padding:0 20px 18px;overflow:hidden}
 .cards h3{margin-top:18px}
 .cards .btn{margin:14px 18px 0 0}
+
+/* Question paper estimate */
+.finder>summary{list-style:none;width:100%}.finder>summary::-webkit-details-marker{display:none}
+.finder label{display:block;margin:14px 0 0}
+.finder label.upload{display:flex;position:relative;cursor:pointer}
+.upload input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.upload:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.sizes{list-style:none;padding:0;margin:8px 0 0;max-height:320px;overflow:auto}
+.sizes li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1.5px solid #11163a33;font-size:15px}
+.sizes span{min-width:0;overflow-wrap:anywhere}
+.sizes select{width:auto;flex:none;margin:0;min-height:40px}
+
+/* Next step under the price */
+.next{display:grid;gap:12px}.next:empty{display:none}
+.next .btn{width:100%}
+#order{display:grid;gap:12px}
+#writers{border:0;padding:0;margin:0;max-height:300px;overflow:auto}
+#writers legend{font-weight:650}
+.writer{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;background:#fff;border:1.5px solid var(--ink);border-radius:8px}
+.writer input{width:auto;min-height:0;margin:0;box-shadow:none}
+.writer span{display:grid;min-width:0;flex:1}.writer small{color:var(--soft)}
+.writer a{flex:none}
