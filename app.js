@@ -44,6 +44,10 @@ let writers = [], readyBy = 2;   // gallery cards, and the slowest availability 
     }
     price();
   }
+  if (profile.is_writer) {   // already one: the same box edits their details
+    $("invite").textContent = "Your writer details";
+    $("invitenote").textContent = "Change your handwriting page or speed";
+  }
   $("delete").onclick = removeAccount;
   db.rpc("is_admin").then(({ data }) => { $("admin").hidden = data !== true; });
   db.rpc("is_owner").then(({ data }) => { $("owner").hidden = data !== true; });

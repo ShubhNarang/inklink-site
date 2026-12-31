@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://tpjebwwmfqkxhwzabfpk.supabase.co" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="prices.js?v=4"></script>
 <script defer src="common.js?v=5"></script>
-<script defer src="app.js?v=13"></script>
+<script defer src="app.js?v=14"></script>
 <script defer src="estimate.js?v=4"></script>
 </head>
 <body class="dash">
@@ -80,7 +80,9 @@
         <section class="mine"><h2>Your requests</h2><div id="list"></div></section>
       </div>
     </div>
-    <div data-view="writers" hidden><h2>Writers</h2><p class="soft">Compare the handwriting, then give one of them the work. Highest rated first.</p><div class="filters">
+    <div data-view="writers" hidden><h2>Writers</h2><p class="soft">Compare the handwriting, then give one of them the work. Highest rated first.</p>
+      <section class="menu invite"><a class="menurow" href="writer.html"><i aria-hidden="true">✍</i><span><b id="invite">Want to become a writer?</b><small id="invitenote">Send your details and one page of your handwriting</small></span></a></section>
+      <div class="filters">
         <div role="group" aria-label="Availability">
           <button class="chip" id="when-all" type="button" aria-pressed="true">All</button>
           <button class="chip" id="when-asap" type="button" aria-pressed="false">ASAP</button>
