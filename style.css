@@ -360,3 +360,12 @@ footer a.insta{display:inline-block;background:var(--yellow);color:var(--ink);fo
 footer a.insta:hover{background:#fff}
 
 @media(max-width:600px){footer>span:last-child{margin-left:0;width:100%;border-top:1px solid #ffffff2e;padding-top:14px}}
+
+/* A new person's details, with the two ways on. */
+#profile.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:16px;box-shadow:var(--lift);padding:22px 24px}
+#fresh h2{margin:0}#fresh p{margin:4px 0 14px}#fresh .link{margin:0;padding:0}
+.choose{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.choose .btn{margin:0}
+
+/* Phones (iPhone most of all) draw date boxes at their own width, past the card. Make them obey ours. */
+input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;overflow:hidden}
+input[type=datetime-local]::-webkit-date-and-time-value{margin:0;text-align:left}

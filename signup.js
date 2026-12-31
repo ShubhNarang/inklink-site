@@ -21,9 +21,19 @@ const form = $("profile");
     }
   } else {
     form.elements.name.value = user.user_metadata.full_name || "";
+    if (role === "customer") {   // first visit: just the details, with writing as an extra
+      $("fresh").hidden = $("towrite").hidden = false;
+      $("who").textContent = user.email;
+      $("other").onclick = signOut;
+      form.className = "card";
+    }
   }
   if (contact) form.elements.phone.value = contact.phone;
   if (profile?.sample_path && $("have")) $("have").hidden = false;
+
+  let next = "app.html";
+  $("save").onclick = () => { next = "app.html"; };
+  if (role === "customer") $("towrite").onclick = () => { next = "writer.html"; };
 
   onSubmit(form, async () => {
     const input = form.elements;
@@ -54,6 +64,6 @@ const form = $("profile");
     const phone = await db.from("private_contacts").upsert({ user_id: user.id, phone: input.phone.value });
     if (phone.error) return say(phone.error.message, true);
     if (file && profile?.sample_path) await db.storage.from("samples").remove([profile.sample_path]);
-    location.href = "app.html";
+    location.href = next;
   });
 })();

@@ -21,7 +21,7 @@ let writers = [], readyBy = 2;   // gallery cards, and the slowest availability 
 
   const { data, error } = await db.from("profiles").select("*").eq("id", me.id).maybeSingle();
   if (error) return say(error.message, true);
-  if (!data) { $("welcome").hidden = false; return say("Choose one of the two options to finish signing up."); }
+  if (!data) return location.replace("customer.html");   // signed in but new: only the details are missing
   profile = data;
   $("pending").hidden = !(profile.is_writer && !profile.approved);
   $("tabs").hidden = false;
