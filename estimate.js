@@ -50,7 +50,8 @@ function totalPages(items) {
   return { pages, diagram, normal: pages - diagram };
 }
 
-if (typeof document !== "undefined" && document.getElementById("questions")) {
+// The function wrapper keeps these names from replacing the page's own, such as show() in app.js.
+if (typeof document !== "undefined" && document.getElementById("questions")) (() => {
   const $ = id => document.getElementById(id);
   const say = t => { $("paper-status").textContent = t; };
   let items = [];
@@ -130,4 +131,4 @@ if (typeof document !== "undefined" && document.getElementById("questions")) {
     $("paper").value = "";
   });
   $("questions").addEventListener("input", list);
-}
+})();
