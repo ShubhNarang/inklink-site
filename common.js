@@ -58,3 +58,13 @@ async function signOut() {
   await db.auth.signOut();
   location.href = "index.html";
 }
+
+// One writer to tick, used on the home page and the requests page.
+function writerChoice(id, name, detail) {
+  const label = el("label", undefined, "writer"), radio = el("input"), words = el("span");
+  Object.assign(radio, { type: "radio", value: id });
+  radio.setAttribute("name", "writer");
+  words.append(el("b", name), el("small", detail));
+  label.append(radio, words);
+  return label;
+}

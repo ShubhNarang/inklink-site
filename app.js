@@ -25,6 +25,7 @@ const form = $("new");
     $("work").classList.remove("solo");
     onSubmit(form, post);
     form.oninput = price;
+    for (const id of ["any", "pick"]) $(id).onchange = () => { $("writers").hidden = !$("pick").checked; };
     const soon = new Date(Date.now() + 48 * 36e5);
     form.elements.due.value = new Date(soon - soon.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
     const kept = JSON.parse(globalThis.sessionStorage?.getItem("pages") || "null");   // counted on the home page
@@ -37,6 +38,8 @@ const form = $("new");
   }
   $("delete").onclick = removeAccount;
   db.rpc("is_admin").then(({ data }) => { $("admin").hidden = data !== true; });
+  db.rpc("is_owner").then(({ data }) => { $("owner").hidden = data !== true; });
+  $("hello").textContent = `Hi, ${(profile.name || "there").split(" ")[0]}`;
 
   db.channel("live")
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, p => {
@@ -51,6 +54,7 @@ const form = $("new");
 function show() {
   const name = ["writers", "account"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "requests";
   for (const view of document.querySelectorAll("[data-view]")) view.hidden = view.dataset.view !== name;
+  $("greet").hidden = name !== "requests";
   for (const a of $("tabs").children) a.toggleAttribute("aria-current", false);
   $("tabs").querySelector(`[href="#${name}"]`).setAttribute("aria-current", "page");
 }
@@ -78,10 +82,15 @@ function price() {
   $("tier").textContent = `Price for work needed ${TIERS[tier]}.`;
 }
 
+const update = () => price();   // estimate.js calls this after filling in the pages
+const choices = () => [...$("writers").querySelectorAll('[name="writer"]')];
+
 async function post() {
   const f = form.elements;
+  const picked = $("pick").checked && choices().find(r => r.checked);
+  if ($("pick").checked && !picked) return say("Select a writer, or choose any available writer.", true);
   const { error } = await db.from("requests").insert({
-    writer: f.writer.value || null,
+    writer: picked ? picked.value : null,
     subject: f.subject.value.trim(),
     due_at: new Date(f.due.value).toISOString(),
     normal_pages: Number(f.normal_pages.value),
@@ -105,24 +114,26 @@ async function loadBoard() {
   const { data, error } = await db.rpc("writer_board");
   if (error) return say(error.message, true);
   const paths = data.map(w => w.sample_path).filter(Boolean), boxes = new Map();   // sample path -> writer box
-  const select = form.elements.writer, chosen = select.value;
-  select.length = 1;
+  const chosen = choices().find(r => r.checked)?.value, options = [];
   const rows = data.map(w => {
     names[w.id] = w.name;
     const box = el("div", undefined, "item");
     const rating = w.ratings ? `${w.stars} of 5 (${w.ratings})` : "Not rated yet";
     box.append(el("h3", w.name), el("p", `${w.course}, semester ${w.semester}`),
       el("p", [rating, `${w.done} done`, w.diagrams && "diagrams", w.urgent && "urgent"].filter(Boolean).join(" · "), "small soft"));
-    if (w.sample_path) boxes.set(w.sample_path, { box, name: w.name });
+    let choice;
     if (w.id !== me.id) {
-      const option = el("option", `${w.name} (${rating})`);
-      option.value = w.id;
-      select.append(option);
+      choice = writerChoice(w.id, w.name, `${w.course} · ${rating} · ${w.done} done`);
+      choice.children[0].checked = w.id === chosen;
+      options.push(choice);
+    }
+    if (w.sample_path) boxes.set(w.sample_path, { box, choice, name: w.name });
+    if (w.id !== me.id) {
       if (profile.is_customer) box.append(button("Ask this writer", () => pick(w.id), "link"));
     }
     return box;
   });
-  select.value = chosen;
+  $("writers").replaceChildren(...(options.length ? options : [el("p", "No approved writers to select yet.", "small")]));
   $("board").replaceChildren(...(rows.length ? rows : [el("p", "No approved writers yet. You can still post a request.", "empty")]));
   if (paths.length) addSamples(paths, boxes);   // not awaited: the board shows first
 }
@@ -137,11 +148,18 @@ async function addSamples(paths, boxes) {
     img.alt = `Handwriting sample from ${found.name}`;
     img.loading = "lazy";
     found.box.prepend(img);
+    if (found.choice) {
+      const link = el("a", "See handwriting", "small");
+      Object.assign(link, { href: f.signedUrl, target: "_blank", rel: "noopener" });
+      found.choice.append(link);
+    }
   }
 }
 
 function pick(id) {
-  form.elements.writer.value = id;
+  $("pick").checked = true;
+  $("writers").hidden = false;
+  for (const radio of choices()) radio.checked = radio.value === id;
   location.hash = "requests";
   show();   // hashchange fires later, and a hidden field cannot take focus
   form.elements.subject.focus();
@@ -161,6 +179,8 @@ async function load() {
   for (const p of people.data || []) names[p.id] = p.name;
   const done = new Set((rated.data || []).map(r => r.request_id));
   logs.clear();
+  const count = status => data.filter(r => r.status === status).length;
+  $("stats").textContent = `${count("open")} open · ${count("accepted")} in progress · ${count("done")} done`;
   $("list").replaceChildren(...data.map(r => card(r, done.has(r.id))));
   if (!data.length) $("list").append(el("p", profile.is_customer ? "Nothing yet. Your first request will show up here." : "No open work right now. New requests appear here on their own.", "empty"));
 }

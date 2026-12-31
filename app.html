@@ -15,20 +15,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://tpjebwwmfqkxhwzabfpk.supabase.co" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="prices.js?v=4"></script>
-<script defer src="common.js?v=4"></script>
-<script defer src="app.js?v=7"></script>
+<script defer src="common.js?v=5"></script>
+<script defer src="app.js?v=8"></script>
+<script defer src="estimate.js?v=3"></script>
 </head>
-<body>
+<body class="dash">
 <header class="top">
   <a class="logo" href="index.html">InkLink</a>
   <nav id="tabs" hidden><a href="#requests">Requests</a><a href="#writers">Writers</a><a href="#account">Account</a></nav>
 </header>
 <main>
+  <div class="greet" id="greet" hidden>
+    <h1 id="hello">Your requests</h1>
+    <p id="stats"></p>
+    <p id="pending" hidden>The team is checking your handwriting. You can accept work once you're approved.</p>
+  </div>
+
   <div class="split" id="welcome" hidden>
     <div class="side"><h1>Welcome back</h1><p>Your requests, chats and files are here.</p><div class="sheet" aria-hidden="true"><p>Practical file: done.</p><p>Assignment 2: done.</p><p>Sleep: finally.</p></div></div>
     <div class="pane">
@@ -41,28 +48,39 @@
   <div class="app">
     <p id="status" role="status"></p>
     <div data-view="requests" hidden>
-      <p id="pending" hidden>The team is checking your handwriting. You can accept work once you're approved.</p>
       <div class="work solo" id="work">
         <form id="new" hidden>
-      <h2>New request</h2>
-      <div class="grid">
-        <label>Subject<input name="subject" maxlength="80" required placeholder="e.g. Physics lab file"></label>
-        <label>Needed by<input name="due" type="datetime-local" required></label>
-        <label>Normal pages<input name="normal_pages" type="number" min="0" max="100" value="10" required></label>
-        <label>Diagram pages<input name="diagram_pages" type="number" min="0" max="100" value="0" required></label>
-        <label>Writer<select name="writer"><option value="">Any available writer</option></select></label>
-      </div>
-      <label>Note<textarea name="note" maxlength="300" rows="2" placeholder="Pen colour, ruled or plain sheets, where to meet"></textarea></label>
-      <div><output class="total" id="price" aria-live="polite"></output><span class="small soft" id="tier"></span></div>
-      <button class="btn" type="submit">Post request</button>
-    </form>
-        <section><h2>Your requests</h2><div id="list"></div></section>
+          <h2>New request</h2>
+          <label>Subject<input name="subject" maxlength="80" required placeholder="e.g. Physics lab file"></label>
+          <div class="grid">
+            <label>Normal pages<input id="normal" name="normal_pages" type="number" min="0" max="100" value="10" required></label>
+            <label>Diagram pages<input id="diagram" name="diagram_pages" type="number" min="0" max="100" value="0" required></label>
+          </div>
+          <details class="finder">
+            <summary class="btn plain">Not sure how many pages?</summary>
+            <label class="btn upload">Upload your question paper<input id="paper" type="file" accept="image/*,application/pdf"></label>
+            <label>Or type your questions, one on each line<textarea id="questions" rows="4"></textarea></label>
+            <p class="small" id="paper-status" aria-live="polite">Photo or PDF. It is read on your device and not uploaded.</p>
+            <ul class="sizes" id="sizes"></ul>
+          </details>
+          <label>Needed by<input name="due" type="datetime-local" required></label>
+          <fieldset>
+            <legend>Writer</legend>
+            <label class="writer"><input id="any" type="radio" name="mode" checked><span><b>Any available writer</b><small>The first one who accepts takes it</small></span></label>
+            <label class="writer"><input id="pick" type="radio" name="mode"><span><b>Select a writer</b><small>Choose one yourself</small></span></label>
+            <div id="writers" hidden></div>
+          </fieldset>
+          <label>Note<textarea name="note" maxlength="300" rows="2" placeholder="Pen colour, ruled or plain sheets, where to meet"></textarea></label>
+          <div><output class="total" id="price" aria-live="polite"></output><span class="small" id="tier"></span></div>
+          <button class="btn" type="submit">Post request</button>
+        </form>
+        <section class="mine"><h2>Your requests</h2><div id="list"></div></section>
       </div>
     </div>
     <div data-view="writers" hidden><h2>Writers</h2><p class="soft">Highest rated first.</p><div id="board"></div></div>
     <div data-view="account" hidden>
       <div class="account">
-        <section><h2>Your details</h2><a href="customer.html">Edit customer details</a><a href="writer.html">Edit writer details, or become a writer</a><a href="admin.html" id="admin" hidden>Approve writers</a><button class="btn plain" id="out" type="button">Sign out</button></section>
+        <section><h2>Your details</h2><a href="customer.html">Edit customer details</a><a href="writer.html">Edit writer details, or become a writer</a><a href="admin.html" id="admin" hidden>Approve writers</a><a href="team.html" id="owner" hidden>Manage admins</a><button class="btn plain" id="out" type="button">Sign out</button></section>
         <section><h2>Blocked people</h2><div id="blocked"></div></section>
         <section><h2>Delete account</h2><p>This removes your profile, number, sample, your requests and your chats. It can't be undone.</p><button class="link danger" id="delete" type="button">Delete my account</button></section>
       </div>

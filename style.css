@@ -229,10 +229,25 @@ input,select,textarea{box-shadow:inset 0 2px 4px #0a144d1a}
 .next{display:grid;gap:12px}.next:empty{display:none}
 .next .btn{width:100%}
 #order{display:grid;gap:12px}
-#order fieldset{border:0;padding:0;margin:0;min-width:0}
-#order legend{font-weight:650}
+#order fieldset,#new fieldset{border:0;padding:0;margin:0;min-width:0}
+#order legend,#new legend{font-weight:650}
 #writers{max-height:260px;overflow:auto;margin:8px 0 0 24px}
 .writer{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;background:#fff;border:1.5px solid var(--ink);border-radius:8px}
 .writer input{width:auto;min-height:0;margin:0;box-shadow:none}
 .writer span{display:grid;min-width:0;flex:1}.writer small{color:var(--soft)}
 .writer a{flex:none}
+
+/* Signed-in header on public pages */
+.top nav.signed a:last-child{background:#fff;color:var(--blue);box-shadow:0 8px 16px #0a144d59,inset 0 -3px 0 #d5dcfa}
+/* Requests page: same blue, yellow and paper as the front page */
+.dash main{background:#f3f5fd}.dash .app{background:none}
+.greet{color:#fff;padding:clamp(32px,4vw,60px) var(--edge) clamp(88px,8vw,112px);background:radial-gradient(90% 140% at 78% 0,#4560f2,var(--blue) 62%,#1429a8)}
+.greet p{color:#e6eaff;font-size:19px;margin-top:10px}
+.greet #pending{display:inline-block;color:var(--ink);font-size:17px;margin:14px 0 0}
+#greet:not([hidden])~.app{padding-top:0;margin-top:-56px;position:relative}
+#new,.mine{border-radius:22px;padding:clamp(22px,2.6vw,40px);box-shadow:var(--high)}
+#new{background:linear-gradient(#ffea80,var(--yellow) 60%);border:0}
+#new input,#new select,#new textarea{border-color:var(--ink)}
+#new .btn{justify-self:stretch}
+#new .grid{grid-template-columns:1fr 1fr}
+.mine{background:#fff}

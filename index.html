@@ -16,21 +16,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="prefetch" href="customer.html">
 <link rel="prefetch" href="writer.html">
 </head>
 <body>
 <header class="top">
   <a class="logo" href="index.html">InkLink</a>
-  <nav><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="app.html">Sign in</a></nav>
+  <nav id="nav"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="app.html">Sign in</a></nav>
 </header>
 <main>
   <section class="hero">
     <div class="pitch">
       <h1>Assignment due? Get it <mark>handwritten</mark> by a student nearby.</h1>
       <p>See their handwriting, agree on a time, and collect it on campus. Starting at Bharati Vidyapeeth's College of Engineering.</p>
-      <div class="actions"><a class="btn hi" href="customer.html">I need writing</a><a class="btn ghost" href="writer.html">I want to write</a></div>
+      <div class="actions"><a class="btn hi" id="need" href="customer.html">I need writing</a><a class="btn ghost" href="writer.html">I want to write</a></div>
     </div>
     <div class="desk" aria-hidden="true">
       <div class="sheet under"></div>
@@ -153,7 +153,8 @@
 </script>
 <script src="estimate.js?v=3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="common.js?v=4"></script>
-<script defer src="next.js?v=2"></script>
+<script defer src="common.js?v=5"></script>
+<script defer src="next.js?v=3"></script>
+<script src="nav.js?v=1"></script>
 </body>
 </html>

@@ -18,15 +18,6 @@
     $("total").textContent = "₹" + (p.normal * n + p.diagram * d);
   }
 
-  function writerChoice(id, name, detail) {
-    const label = el("label", undefined, "writer"), radio = el("input"), words = el("span");
-    Object.assign(radio, { type: "radio", value: id });
-    radio.setAttribute("name", "writer");
-    words.append(el("b", name), el("small", detail));
-    label.append(radio, words);
-    return label;
-  }
-
   async function loadWriters(me) {
     const { data, error } = await db.rpc("writer_board");
     if (error) return say(error.message, true);
