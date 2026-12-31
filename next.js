@@ -18,9 +18,9 @@
     $("total").textContent = "₹" + (p.normal * n + p.diagram * d);
   }
 
-  function writerChoice(id, name, detail, checked) {
+  function writerChoice(id, name, detail) {
     const label = el("label", undefined, "writer"), radio = el("input"), words = el("span");
-    Object.assign(radio, { type: "radio", value: id, checked });
+    Object.assign(radio, { type: "radio", value: id });
     radio.setAttribute("name", "writer");
     words.append(el("b", name), el("small", detail));
     label.append(radio, words);
@@ -33,11 +33,11 @@
     const boxes = new Map();   // sample path -> writer box
     const rows = data.filter(w => w.id !== me).map(w => {
       const rating = w.ratings ? `${w.stars} of 5` : "Not rated yet";
-      const box = writerChoice(w.id, w.name, `${w.course} · ${rating} · ${w.done} done`, false);
+      const box = writerChoice(w.id, w.name, `${w.course} · ${rating} · ${w.done} done`);
       if (w.sample_path) boxes.set(w.sample_path, { box, name: w.name });
       return box;
     });
-    $("writers").replaceChildren(el("legend", "Writer"), writerChoice("", "Any available writer", "The first one who accepts takes it", true), ...rows);
+    $("writers").replaceChildren(...(rows.length ? rows : [el("p", "No approved writers to select yet.", "small")]));
     if (!boxes.size) return;
     const signed = await db.storage.from("samples").createSignedUrls([...boxes.keys()], 3600);
     for (const f of signed.data || []) {
@@ -54,9 +54,10 @@
     const due = new Date(f.due.value).getTime();
     if (!(due >= Date.now() + 36e5)) return say("Pick a time at least 1 hour from now.", true);
     if (!p.normal && !p.diagram) return say("Add at least one page above.", true);
-    const picked = [...$("writers").querySelectorAll('[name="writer"]')].find(r => r.checked);
+    const picked = $("pick").checked && [...$("writers").querySelectorAll('[name="writer"]')].find(r => r.checked);
+    if ($("pick").checked && !picked) return say("Select a writer, or choose any available writer.", true);
     const { error } = await db.from("requests").insert({
-      writer: picked?.value || null,
+      writer: picked ? picked.value : null,
       subject: f.subject.value.trim(),
       due_at: new Date(due).toISOString(),
       normal_pages: p.normal,
@@ -98,6 +99,7 @@
       for (const id of ["normal", "diagram"]) $(id).addEventListener("input", retime);
       await loadWriters(me.id);
     };
+    for (const id of ["any", "pick"]) $(id).onchange = () => { $("writers").hidden = !$("pick").checked; };
     onSubmit(form, post);
   })();
 })();

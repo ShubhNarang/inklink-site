@@ -229,8 +229,9 @@ input,select,textarea{box-shadow:inset 0 2px 4px #0a144d1a}
 .next{display:grid;gap:12px}.next:empty{display:none}
 .next .btn{width:100%}
 #order{display:grid;gap:12px}
-#writers{border:0;padding:0;margin:0;max-height:300px;overflow:auto}
-#writers legend{font-weight:650}
+#order fieldset{border:0;padding:0;margin:0;min-width:0}
+#order legend{font-weight:650}
+#writers{max-height:260px;overflow:auto;margin:8px 0 0 24px}
 .writer{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;background:#fff;border:1.5px solid var(--ink);border-radius:8px}
 .writer input{width:auto;min-height:0;margin:0;box-shadow:none}
 .writer span{display:grid;min-width:0;flex:1}.writer small{color:var(--soft)}

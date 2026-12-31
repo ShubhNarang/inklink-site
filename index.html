@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&family=Patrick+Hand&family=Caveat:wght@500&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="prefetch" href="customer.html">
 <link rel="prefetch" href="writer.html">
 </head>
@@ -89,7 +89,12 @@
         <form id="order" hidden>
           <label>Subject<input name="subject" required maxlength="80" placeholder="e.g. Physics lab file"></label>
           <label>Needed by<input name="due" type="datetime-local" required></label>
-          <fieldset id="writers"><legend>Writer</legend></fieldset>
+          <fieldset>
+            <legend>Writer</legend>
+            <label class="writer"><input id="any" type="radio" name="mode" checked><span><b>Any available writer</b><small>The first one who accepts takes it</small></span></label>
+            <label class="writer"><input id="pick" type="radio" name="mode"><span><b>Select a writer</b><small>Choose one yourself</small></span></label>
+            <div id="writers" hidden></div>
+          </fieldset>
           <button class="btn" type="submit">Post request</button>
         </form>
         <p id="status" role="status"></p>
@@ -149,6 +154,6 @@
 <script src="estimate.js?v=3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="common.js?v=4"></script>
-<script defer src="next.js?v=1"></script>
+<script defer src="next.js?v=2"></script>
 </body>
 </html>
