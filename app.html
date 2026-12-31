@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=16">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://tpjebwwmfqkxhwzabfpk.supabase.co" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="prices.js?v=4"></script>
 <script defer src="common.js?v=5"></script>
-<script defer src="app.js?v=8"></script>
+<script defer src="app.js?v=13"></script>
 <script defer src="estimate.js?v=3"></script>
 </head>
 <body class="dash">
@@ -51,7 +51,9 @@
       <div class="work solo" id="work">
         <form id="new" hidden>
           <h2>New request</h2>
+          <h3 class="part"><i>1</i>The work</h3>
           <label>Subject<input name="subject" maxlength="80" required placeholder="e.g. Physics lab file"></label>
+          <h3 class="part"><i>2</i>Pages and deadline</h3>
           <div class="grid">
             <label>Normal pages<input id="normal" name="normal_pages" type="number" min="0" max="100" value="10" required></label>
             <label>Diagram pages<input id="diagram" name="diagram_pages" type="number" min="0" max="100" value="0" required></label>
@@ -64,28 +66,51 @@
             <ul class="sizes" id="sizes"></ul>
           </details>
           <label>Needed by<input name="due" type="datetime-local" required></label>
+          <h3 class="part"><i>3</i>Writer</h3>
           <fieldset>
-            <legend>Writer</legend>
+            <legend class="hush">Writer</legend>
             <label class="writer"><input id="any" type="radio" name="mode" checked><span><b>Any available writer</b><small>The first one who accepts takes it</small></span></label>
             <label class="writer"><input id="pick" type="radio" name="mode"><span><b>Select a writer</b><small>Choose one yourself</small></span></label>
             <div id="writers" hidden></div>
           </fieldset>
           <label>Note<textarea name="note" maxlength="300" rows="2" placeholder="Pen colour, ruled or plain sheets, where to meet"></textarea></label>
-          <div><output class="total" id="price" aria-live="polite"></output><span class="small" id="tier"></span></div>
-          <button class="btn" type="submit">Post request</button>
+          <div class="bill"><output class="total" id="price" aria-live="polite"></output><span class="small" id="tier"></span>
+          <button class="btn hi" type="submit">Post request</button></div>
         </form>
         <section class="mine"><h2>Your requests</h2><div id="list"></div></section>
       </div>
     </div>
-    <div data-view="writers" hidden><h2>Writers</h2><p class="soft">Highest rated first.</p><div id="board"></div></div>
+    <div data-view="writers" hidden><h2>Writers</h2><p class="soft">Compare the handwriting, then give one of them the work. Highest rated first.</p><div class="filters">
+        <div role="group" aria-label="Availability">
+          <button class="chip" id="when-all" type="button" aria-pressed="true">All</button>
+          <button class="chip" id="when-asap" type="button" aria-pressed="false">ASAP</button>
+          <button class="chip" id="when-day" type="button" aria-pressed="false">Within 24 hours</button>
+        </div>
+        <label class="sorter">Sort by<select id="sort"><option value="rating">Top rated</option><option value="done">Most work done</option></select></label>
+      </div>
+      <div id="board"></div></div>
     <div data-view="account" hidden>
-      <div class="account">
-        <section><h2>Your details</h2><a href="customer.html">Edit customer details</a><a href="writer.html">Edit writer details, or become a writer</a><a href="admin.html" id="admin" hidden>Approve writers</a><a href="team.html" id="owner" hidden>Manage admins</a><button class="btn plain" id="out" type="button">Sign out</button></section>
-        <section><h2>Blocked people</h2><div id="blocked"></div></section>
-        <section><h2>Delete account</h2><p>This removes your profile, number, sample, your requests and your chats. It can't be undone.</p><button class="link danger" id="delete" type="button">Delete my account</button></section>
+      <div class="me">
+        <section class="idcard">
+          <span class="face" id="myface" aria-hidden="true"></span>
+          <div><h2 id="myname">Your account</h2><p id="myinfo"></p></div>
+        </section>
+        <section class="menu" aria-label="Your details">
+          <a class="menurow" href="customer.html"><i aria-hidden="true">✎</i><span><b>Customer details</b><small>Name, course and WhatsApp number</small></span></a>
+          <a class="menurow" href="writer.html"><i aria-hidden="true">✍</i><span><b>Writer details</b><small>Handwriting photo and speed, or become a writer</small></span></a>
+          <a class="menurow" href="admin.html" id="admin" hidden><i aria-hidden="true">✓</i><span><b>Approve writers</b><small>Check handwriting before writers are listed</small></span></a>
+          <a class="menurow" href="team.html" id="owner" hidden><i aria-hidden="true">★</i><span><b>Manage admins</b><small>Choose who can approve writers</small></span></a>
+          <button class="menurow" id="out" type="button"><i aria-hidden="true">⏻</i><span><b>Sign out</b><small>On this device</small></span></button>
+        </section>
+        <section class="menu blockedlist"><h3>Blocked people</h3><div id="blocked"></div></section>
+        <section class="menu danger"><h3>Delete account</h3><p>This removes your profile, number, sample, your requests and your chats. It can't be undone.</p><button class="link danger" id="delete" type="button">Delete my account</button></section>
       </div>
     </div>
   </div>
+  <dialog id="zoom" aria-label="Handwriting sample">
+    <form method="dialog"><button class="btn">Close</button></form>
+    <img id="zoomed" alt="">
+  </dialog>
 </main>
 <footer><span>A student project, not affiliated with GGSIPU.</span><span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://www.instagram.com/inklinkcampus/">Instagram</a><a href="mailto:hackthonswinner@gmail.com">Contact us</a></span></footer>
 </body>

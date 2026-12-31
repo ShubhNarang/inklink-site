@@ -35,7 +35,8 @@ const form = $("profile");
     if (role === "writer") {
       row.pages_per_week = Number(input.pages_per_week.value);
       row.diagrams = input.diagrams.checked;
-      row.urgent = input.urgent.checked;
+      row.ready_in = Number(input.ready_in.value);
+      row.urgent = row.ready_in < 2;
     }
     say("Saving…");
     const file = input.sample?.files[0];
