@@ -30,6 +30,7 @@ const form = $("new");
     price();
   }
   $("delete").onclick = removeAccount;
+  db.rpc("is_admin").then(({ data }) => { $("admin").hidden = data !== true; });
 
   db.channel("live")
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, p => {

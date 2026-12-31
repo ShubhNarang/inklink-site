@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkLink | Approve writers</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InkLink | Approve writers">
+<meta property="og:description" content="Handwritten assignments by students near you, from ₹10 a page.">
+<meta property="og:url" content="https://shubhnarang.github.io/inklink-site/admin.html">
+<meta property="og:image" content="https://shubhnarang.github.io/inklink-site/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://tpjebwwmfqkxhwzabfpk.supabase.co" crossorigin>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="common.js?v=4"></script>
+<script defer src="admin.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">InkLink</a>
+  <nav><a href="app.html">My requests</a></nav>
+</header>
+<main>
+  <div class="app">
+    <p id="status" role="status"></p>
+    <div id="signin" hidden><h2>Team sign in</h2><p><button class="btn" id="google" type="button">Continue with Google</button></p></div>
+    <div id="review" class="review" hidden>
+      <section><h2>Waiting for approval</h2><p class="soft">Open the photo and check it is a real, readable page of handwriting.</p><div class="cards" id="waiting"></div></section>
+      <section><h2>Approved writers</h2><div class="cards" id="listed"></div></section>
+    </div>
+  </div>
+</main>
+<footer><span>A student project, not affiliated with GGSIPU.</span><span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://www.instagram.com/inklink.handwritten/">Instagram</a><a href="mailto:hackthonswinner@gmail.com">Contact us</a></span></footer>
+</body>
+</html>

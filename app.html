@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://tpjebwwmfqkxhwzabfpk.supabase.co" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="prices.js?v=4"></script>
 <script defer src="common.js?v=4"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="app.js?v=6"></script>
 </head>
 <body>
 <header class="top">
@@ -62,7 +62,7 @@
     <div data-view="writers" hidden><h2>Writers</h2><p class="soft">Highest rated first.</p><div id="board"></div></div>
     <div data-view="account" hidden>
       <div class="account">
-        <section><h2>Your details</h2><a href="customer.html">Edit customer details</a><a href="writer.html">Edit writer details, or become a writer</a><button class="btn plain" id="out" type="button">Sign out</button></section>
+        <section><h2>Your details</h2><a href="customer.html">Edit customer details</a><a href="writer.html">Edit writer details, or become a writer</a><a href="admin.html" id="admin" hidden>Approve writers</a><button class="btn plain" id="out" type="button">Sign out</button></section>
         <section><h2>Blocked people</h2><div id="blocked"></div></section>
         <section><h2>Delete account</h2><p>This removes your profile, number, sample, your requests and your chats. It can't be undone.</p><button class="link danger" id="delete" type="button">Delete my account</button></section>
       </div>
