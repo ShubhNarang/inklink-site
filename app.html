@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&family=Kalam:wght@400;700&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://tpjebwwmfqkxhwzabfpk.supabase.co" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -39,9 +39,16 @@
   <div class="split" id="welcome" hidden>
     <div class="side"><h1>Welcome back</h1><p>Your requests, chats and files are here.</p><div class="sheet" aria-hidden="true"><p>Practical file: done.</p><p>Assignment 2: done.</p><p>Sleep: finally.</p></div></div>
     <div class="pane">
-      <h2>Sign in</h2>
-      <div><button class="btn" id="google" type="button">Continue with Google</button></div>
-      <p>New here? Sign up because <a href="customer.html">you need writing</a> or <a href="writer.html">you want to write</a>.</p>
+      <div class="signcard">
+        <h2>Sign in</h2>
+        <p class="soft">One tap with your Google account. No new password to remember.</p>
+        <button class="btn" id="google" type="button">Continue with Google</button>
+      </div>
+      <p class="newhere">New here? Start with what you want to do.</p>
+      <div class="menu">
+        <a class="menurow" href="customer.html"><i aria-hidden="true">✎</i><span><b>I need writing</b><small>Post your assignment and pick a writer</small></span></a>
+        <a class="menurow" href="writer.html"><i aria-hidden="true">✍</i><span><b>I want to write</b><small>Earn by the page with your handwriting</small></span></a>
+      </div>
     </div>
   </div>
 
